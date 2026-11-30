@@ -1,0 +1,30 @@
+/* PlayCraft "Launch" scroll-story backdrop (preview/launch-3d) */
+html.pcv-launch body{background:#05060c}
+#pcv-launch-canvas{position:fixed;inset:0;width:100vw;height:100vh;display:block;z-index:0;opacity:0;transition:opacity .9s ease;pointer-events:none}
+#pcv-launch-canvas.pcv-ready{opacity:1}
+html.pcv-no-webgl body{background:radial-gradient(ellipse at 50% 130%,#3b2a10 0,#0b0d1a 45%,#05060c 80%) fixed}
+html.pcv-launch #root{position:relative;z-index:1}
+html.pcv-launch #root>div.min-h-screen{background:transparent!important}
+/* hero stays exactly as before: opaque, with its own video + glows */
+html.pcv-launch .pcv-hero{background:#0a0a0f}
+/* sections let the story show through, dimmed for legibility */
+html.pcv-launch .pcv-dim>.absolute.inset-0:first-child{background:rgba(10,10,15,var(--pcv-dim,.6))!important;background-image:none!important}
+html.pcv-launch .pcv-dim-vision{--pcv-dim:.7}
+html.pcv-launch .pcv-dim-strengths{--pcv-dim:.5}
+html.pcv-launch .pcv-dim-news{--pcv-dim:.55}
+html.pcv-launch .pcv-dim-contact{--pcv-dim:.4}
+html.pcv-launch .pcv-dim-footer{--pcv-dim:.72}
+html.pcv-launch .pcv-dim-podcast{background:rgba(10,10,15,.55)}
+/* story interludes */
+.pcv-interlude{position:relative;min-height:92vh;display:flex;align-items:center;padding:12vh 8vw;pointer-events:none}
+.pcv-interlude.pcv-first{background:linear-gradient(#0a0a0f 0,rgba(10,10,15,0) 38%)}
+.pcv-interlude.pcv-right{justify-content:flex-end}
+.pcv-interlude-inner{max-width:520px}
+.pcv-right .pcv-interlude-inner{text-align:right}
+.pcv-chap{font:500 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.28em;text-transform:uppercase;color:#f2c14e;margin:0 0 18px}
+.pcv-line{font-weight:700;font-size:clamp(30px,3.6vw,54px);line-height:1.05;letter-spacing:-.02em;color:#fff;margin:0;text-shadow:0 2px 30px rgba(0,0,0,.7)}
+@media (max-width:760px){
+  html.pcv-launch .pcv-dim-vision{--pcv-dim:.84}html.pcv-launch .pcv-dim-strengths{--pcv-dim:.66}html.pcv-launch .pcv-dim-news{--pcv-dim:.7}html.pcv-launch .pcv-dim-contact{--pcv-dim:.6}
+  .pcv-interlude{min-height:78vh;padding:10vh 22px;align-items:flex-end}
+  .pcv-interlude.pcv-right{justify-content:flex-start}.pcv-right .pcv-interlude-inner{text-align:left}
+}
