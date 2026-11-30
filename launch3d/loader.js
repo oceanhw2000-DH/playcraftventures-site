@@ -65,7 +65,7 @@
     function boot() {
       if (started) return; started = true;
             loadScript(BASE + 'gsap.min.js').then(function () { return loadScript(BASE + 'ScrollTrigger.min.js'); })
-        .then(function () { return import('./launch-bg.min.js?v=preview4'); })
+        .then(function () { return import('./launch-bg.min.js?v=8f1f0f7'); })
         .then(function (m) {
           m.start({ canvas: canvas, hero: hero, strengths: { section: strengths, cards: ksCards }, chapters: [
             { el: hero, from: 0.0, to: 0.1, start: 'top top' }, { el: i1, from: 0.1, to: 0.17 }, { el: vision, from: 0.17, to: 0.3 }, { el: strengths, from: 0.3, to: 0.4 },
