@@ -123,7 +123,7 @@ export function start({ canvas, hero, chapters }) {
 
   // Camera keyframes over story progress p (0..1)
   const K = [
-    { p: 0.00, pos: [0, 0.4, 6.6], look: [-2.5, 0.1, 0] },
+    { p: 0.00, pos: [0, 0.5, 8.2], look: [-3.1, 0.1, 0] },
     { p: 0.17, pos: [1.5, 1.4, 11], look: [-3.4, -0.6, -2] },
     { p: 0.36, pos: [-3, 2.2, 13.5], look: [-3.6, -1, -3] },
     { p: 0.52, pos: [0, -0.6, 9], look: [-3, -0.6, -4] },
@@ -131,7 +131,7 @@ export function start({ canvas, hero, chapters }) {
     { p: 0.86, pos: [0, 5, -50], look: [-12, 5, -140] },
     { p: 1.00, pos: [0, 2.5, -70], look: [6, 9, -150] },
   ];
-  if (isMobile) { K.forEach((k) => { k.look[0] *= 0.15; }); K[0].pos = [0, 1.4, 10]; K[0].look = [0, -2.2, 0]; }
+  if (isMobile) { K.forEach((k) => { k.look[0] *= 0.15; }); K[0].pos = [0, 1.0, 11]; K[0].look = [0, 3.4, 0]; }
   const cpos = new THREE.Vector3(), clook = new THREE.Vector3();
   const sampleCam = (p) => { let i = 0; while (i < K.length - 2 && p > K[i + 1].p) i++; const a = K[i], b = K[i + 1], t = smooth(a.p, b.p, p);
     cpos.set(lerp(a.pos[0], b.pos[0], t), lerp(a.pos[1], b.pos[1], t), lerp(a.pos[2], b.pos[2], t));
@@ -141,7 +141,7 @@ export function start({ canvas, hero, chapters }) {
   // ---------- Scroll progress: each site chapter maps to a slice of the story (GSAP ScrollTrigger) ----------
   const st = { target: 0, value: 0, mx: 0, my: 0, tx: 0, ty: 0 };
   const gsap = window.gsap, ST = window.ScrollTrigger; gsap.registerPlugin(ST);
-  const triggers = chapters.map(({ el, from, to }) => ST.create({ trigger: el, start: 'top center', end: 'bottom center',
+  const triggers = chapters.map(({ el, from, to, start }) => ST.create({ trigger: el, start: start || 'top center', end: 'bottom center',
     onUpdate: (s) => { st.target = lerp(from, to, s.progress); }, onEnter: (s) => { st.target = lerp(from, to, s.progress); }, onEnterBack: (s) => { st.target = lerp(from, to, s.progress); } }));
   const read = () => {
     // authoritative read (also used by the capture mode)
@@ -159,7 +159,7 @@ export function start({ canvas, hero, chapters }) {
   [600, 1800, 4000].forEach((ms) => setTimeout(() => ST.refresh(), ms));
   window.__pcvLaunch = { read, refresh: () => ST.refresh(), frame: null };
 
-  const heroCovers = () => !!hero && hero.getBoundingClientRect().bottom >= innerHeight - 2;
+  const heroCovers = () => false; // v2: the scene is the hero
 
   const render = (dt, t) => {
     const kk = reduced ? 1 : 1 - Math.exp(-dt * 6);
@@ -168,7 +168,7 @@ export function start({ canvas, hero, chapters }) {
     const p = reduced ? snapP(st.value) : st.value;
     if (reduced) t = 2.0;
 
-    const stream = smooth(0.06, 0.2, p) * (1 - smooth(0.5, 0.62, p));
+    const stream = (0.6 + 0.4 * smooth(0.0, 0.17, p)) * (1 - smooth(0.5, 0.62, p)); // coins flow from the first frame
     const ignite = smooth(0.38, 0.5, p);
     const ascend = smooth(0.5, 0.9, p);
     const dawn = smooth(0.7, 0.96, p);
@@ -183,7 +183,7 @@ export function start({ canvas, hero, chapters }) {
       const u = clamp01((ascend - r.delay) / (1 - r.delay));
       const shake = ignite * (1 - u) * 0.03;
       rocketPath(r, u, r.g.position);
-      r.g.position.y -= (1 - smooth(0.02, 0.17, p)) * 3.5;
+      r.g.position.y -= (1 - smooth(0.0, 0.17, p)) * 1.2;
       r.g.scale.setScalar((isMobile ? 0.85 : 1) * (1 + u * 2.2));
       r.g.position.x += Math.sin(t * 40 + r.seed) * shake; r.g.position.y += Math.cos(t * 37 + r.seed) * shake;
       rocketPath(r, Math.min(1, u + 0.01), tA);

@@ -1,7 +1,7 @@
 /* PlayCraft "Launch" scroll-story (preview/launch-3d).
    Adds a fixed WebGL backdrop behind the existing site plus three short story interludes between sections.
-   No existing section, copy, or media is removed or changed. Lazy: three.js/GSAP load only after the page is idle
-   or the visitor starts scrolling; the hero (video + overlays) stays exactly as it was and covers the backdrop. */
+   No existing section, copy, or media is removed or changed. v2: the 3D scene is the hero backdrop (the Montage video is no longer loaded, see early.js);
+   a static poster (hero-poster-3d.jpg) shows until the first WebGL frame and stays for no-WebGL. */
 (function () {
   'use strict';
   var BASE = 'launch3d/';
@@ -43,21 +43,18 @@
     var started = false;
     function boot() {
       if (started) return; started = true;
-      removeEventListener('scroll', boot);
-      loadScript(BASE + 'gsap.min.js').then(function () { return loadScript(BASE + 'ScrollTrigger.min.js'); })
-        .then(function () { return import('./launch-bg.min.js?v=preview1'); })
+            loadScript(BASE + 'gsap.min.js').then(function () { return loadScript(BASE + 'ScrollTrigger.min.js'); })
+        .then(function () { return import('./launch-bg.min.js?v=preview2'); })
         .then(function (m) {
           m.start({ canvas: canvas, hero: hero, chapters: [
-            { el: i1, from: 0.0, to: 0.17 }, { el: vision, from: 0.17, to: 0.3 }, { el: strengths, from: 0.3, to: 0.4 },
+            { el: hero, from: 0.0, to: 0.1, start: 'top top' }, { el: i1, from: 0.1, to: 0.17 }, { el: vision, from: 0.17, to: 0.3 }, { el: strengths, from: 0.3, to: 0.4 },
             { el: i2, from: 0.4, to: 0.52 }, { el: news, from: 0.52, to: 0.6 }, { el: podcast, from: 0.6, to: 0.72 },
             { el: i3, from: 0.72, to: 0.86 }, { el: contact, from: 0.86, to: 0.97 }, { el: footer, from: 0.97, to: 1.0 }] });
         })
         .catch(function (e) { console.warn('Launch backdrop unavailable', e); document.documentElement.classList.add('pcv-no-webgl'); });
     }
-    if (capture) { boot(); return true; }
-    addEventListener('scroll', boot, { passive: true });
-    var idle = function () { (window.requestIdleCallback || function (f) { setTimeout(f, 1200); })(boot, { timeout: 2500 }); };
-    if (document.readyState === 'complete') idle(); else addEventListener('load', idle);
+    // v2: the 3D scene is the hero, so boot as soon as the app has mounted (poster image shows until the first frame)
+    boot();
     return true;
   }
 

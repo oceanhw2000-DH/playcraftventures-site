@@ -122,7 +122,7 @@
     function seed() {
       var mobile = w < 640;
       var count = mobile ? 12 : 26;
-      var colors = [
+      var colors = window.ZTS_PARTICLE_COLORS || [
         "rgba(167, 139, 250,",
         "rgba(34, 211, 238,",
         "rgba(196, 181, 253,",
