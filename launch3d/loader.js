@@ -29,6 +29,19 @@
     news.classList.add('pcv-dim', 'pcv-dim-news'); contact.classList.add('pcv-dim', 'pcv-dim-contact'); footer.classList.add('pcv-dim', 'pcv-dim-footer');
     podcast.classList.add('pcv-dim-podcast');
 
+    // Key Strengths: bento layout + one animated 3D figure per strength (figure slots replace the photos)
+    var ksCards = [];
+    var ksGrid = strengths.querySelector('.grid');
+    if (ksGrid) {
+      strengths.classList.add('pcv-ks-section'); ksGrid.classList.add('pcv-ks-grid');
+      Array.prototype.forEach.call(ksGrid.children, function (card, i) {
+        var slot = card.firstElementChild, text = card.children[1];
+        if (!slot || !text) return;
+        card.classList.add('pcv-ks-card', 'pcv-ks-' + i); slot.classList.add('pcv-ks-slot', 'pcv-ks-slot-' + i); text.classList.add('pcv-ks-text');
+        ksCards.push({ card: card, slot: slot });
+      });
+    }
+
     // Story interludes, real site copy only
     var i1 = interlude('pcv-capital', '01 — Capital', 'Both capital and industry insight.', 'pcv-first');
     var i2 = interlude('pcv-founders', '02 — Founders', 'Visionary founders in gaming and entertainment.');
@@ -44,9 +57,9 @@
     function boot() {
       if (started) return; started = true;
             loadScript(BASE + 'gsap.min.js').then(function () { return loadScript(BASE + 'ScrollTrigger.min.js'); })
-        .then(function () { return import('./launch-bg.min.js?v=preview2'); })
+        .then(function () { return import('./launch-bg.min.js?v=preview3'); })
         .then(function (m) {
-          m.start({ canvas: canvas, hero: hero, chapters: [
+          m.start({ canvas: canvas, hero: hero, strengths: { section: strengths, cards: ksCards }, chapters: [
             { el: hero, from: 0.0, to: 0.1, start: 'top top' }, { el: i1, from: 0.1, to: 0.17 }, { el: vision, from: 0.17, to: 0.3 }, { el: strengths, from: 0.3, to: 0.4 },
             { el: i2, from: 0.4, to: 0.52 }, { el: news, from: 0.52, to: 0.6 }, { el: podcast, from: 0.6, to: 0.72 },
             { el: i3, from: 0.72, to: 0.86 }, { el: contact, from: 0.86, to: 0.97 }, { el: footer, from: 0.97, to: 1.0 }] });

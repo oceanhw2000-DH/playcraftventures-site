@@ -3,6 +3,7 @@
 // the sun rises over it at the Apply / Contact section. Purely decorative: no copy, no data.
 import * as THREE from 'three';
 import { RoomEnvironment } from './RoomEnvironment.js';
+import { createFigures } from './figures.js';
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const isMobile = matchMedia('(max-width: 760px)').matches || matchMedia('(pointer: coarse)').matches;
@@ -11,7 +12,7 @@ const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a
 const lerp = (a, b, t) => a + (b - a) * t;
 const clamp01 = (x) => Math.min(1, Math.max(0, x));
 
-export function start({ canvas, hero, chapters }) {
+export function start({ canvas, hero, chapters, strengths }) {
   let renderer;
   try { renderer = new THREE.WebGLRenderer({ canvas, antialias: !isMobile, powerPreference: 'high-performance' }); }
   catch (e) { document.documentElement.classList.add('pcv-no-webgl'); return; }
@@ -216,12 +217,19 @@ export function start({ canvas, hero, chapters }) {
     camera.position.copy(cpos); camera.lookAt(clook);
     logo.position.copy(camera.position).normalize().multiplyScalar(1.45 * core.scale.x); logo.scale.setScalar(core.scale.x); logo.lookAt(camera.position); logo.visible = camera.position.z > 2;
     renderer.render(scene, camera);
+    if (figs) figs.render(dt, t);
   };
 
+  let figs = null;
+  if (strengths && strengths.cards.length) {
+    try { figs = createFigures({ renderer, env: scene.environment, glowTex: glowGold, coinMats: coinMats(), section: strengths.section, cards: strengths.cards, reduced, isMobile }); }
+    catch (e) { console.warn('Key Strengths figures unavailable', e); figs = null; }
+  }
+  document.documentElement.classList.add(figs ? 'pcv-gl-figs' : 'pcv-gl');
   canvas.classList.add('pcv-ready');
   const clock = new THREE.Clock(); let t = 0;
   if (capture) { window.__pcvLaunch.frame = (dt) => { t += dt; render(dt, t); }; render(0.016, 0); return; }
-  if (reduced) { const once = () => { if (!heroCovers()) render(0, 0); }; addEventListener('scroll', () => requestAnimationFrame(once), { passive: true }); addEventListener('resize', () => requestAnimationFrame(once)); setTimeout(once, 300); return; }
+  if (reduced) { const once = () => { if (!heroCovers()) render(0, 0); }; if (figs) figs.kick = once; addEventListener('scroll', () => requestAnimationFrame(once), { passive: true }); addEventListener('resize', () => requestAnimationFrame(once)); setTimeout(once, 300); return; }
   const tick = () => {
     requestAnimationFrame(tick);
     const dt = Math.min(clock.getDelta(), 0.1);
