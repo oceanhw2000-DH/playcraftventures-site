@@ -38,6 +38,14 @@
         var slot = card.firstElementChild, text = card.children[1];
         if (!slot || !text) return;
         card.classList.add('pcv-ks-card', 'pcv-ks-' + i); slot.classList.add('pcv-ks-slot', 'pcv-ks-slot-' + i); text.classList.add('pcv-ks-text');
+        // header row: icon badge + number (a static copy of React's badge; the original stays hidden in the slot)
+        if (!text.querySelector('.pcv-ks-head')) {
+          var head = document.createElement('div'); head.className = 'pcv-ks-head';
+          var badge = slot.querySelector('.absolute.bottom-4 > div');
+          if (badge) { var b = badge.cloneNode(true); b.removeAttribute('style'); b.className = 'pcv-ks-badge'; head.appendChild(b); }
+          var num = document.createElement('span'); num.className = 'pcv-ks-num'; num.textContent = ('0' + (i + 1)) + ' / 0' + ksGrid.children.length; head.appendChild(num);
+          text.insertBefore(head, text.firstChild);
+        }
         ksCards.push({ card: card, slot: slot });
       });
     }
@@ -57,7 +65,7 @@
     function boot() {
       if (started) return; started = true;
             loadScript(BASE + 'gsap.min.js').then(function () { return loadScript(BASE + 'ScrollTrigger.min.js'); })
-        .then(function () { return import('./launch-bg.min.js?v=preview3'); })
+        .then(function () { return import('./launch-bg.min.js?v=preview4'); })
         .then(function (m) {
           m.start({ canvas: canvas, hero: hero, strengths: { section: strengths, cards: ksCards }, chapters: [
             { el: hero, from: 0.0, to: 0.1, start: 'top top' }, { el: i1, from: 0.1, to: 0.17 }, { el: vision, from: 0.17, to: 0.3 }, { el: strengths, from: 0.3, to: 0.4 },

@@ -155,7 +155,7 @@ export function createFigures({ renderer, env, glowTex, coinMats, section, cards
 
   // section dim, drawn in WebGL so the slots below aren't veiled by the CSS overlay
   const dimScene = new THREE.Scene(); const dimCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
-  const dim = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.MeshBasicMaterial({ color: 0x070b16, transparent: true, opacity: isMobile ? 0.68 : 0.55, depthTest: false, depthWrite: false, toneMapped: false }));
+  const dim = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.MeshBasicMaterial({ color: 0x070b16, transparent: true, opacity: 0.97, depthTest: false, depthWrite: false, toneMapped: false }));
   dimScene.add(dim);
   const nav = () => { const n = document.querySelector('#root nav'); return n ? Math.max(0, n.getBoundingClientRect().bottom) : 0; };
 

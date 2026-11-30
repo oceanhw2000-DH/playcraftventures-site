@@ -132,7 +132,8 @@ export function start({ canvas, hero, chapters, strengths }) {
     { p: 0.86, pos: [0, 5, -50], look: [-12, 5, -140] },
     { p: 1.00, pos: [0, 2.5, -70], look: [6, 9, -150] },
   ];
-  if (isMobile) { K.forEach((k) => { k.look[0] *= 0.15; }); K[0].pos = [0, 1.0, 11]; K[0].look = [0, 3.4, 0]; }
+  const centred = isMobile || matchMedia('(max-width: 1023px)').matches; // phone + tablet layouts centre their copy
+  if (centred) { K.forEach((k) => { k.look[0] *= 0.15; }); K[0].pos = [0, 1.0, 11]; K[0].look = [0, 3.4, 0]; }
   const cpos = new THREE.Vector3(), clook = new THREE.Vector3();
   const sampleCam = (p) => { let i = 0; while (i < K.length - 2 && p > K[i + 1].p) i++; const a = K[i], b = K[i + 1], t = smooth(a.p, b.p, p);
     cpos.set(lerp(a.pos[0], b.pos[0], t), lerp(a.pos[1], b.pos[1], t), lerp(a.pos[2], b.pos[2], t));
