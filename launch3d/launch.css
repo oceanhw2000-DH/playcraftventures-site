@@ -264,3 +264,13 @@ html.pcv-launch footer a,html.pcv-launch footer li{overflow-wrap:anywhere}
 @media (min-width:768px) and (max-width:1023px){
   html.pcv-launch footer .grid.md\:grid-cols-4{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:40px!important}
 }
+
+/* ---------- Insights: newest post featured (spans 2 of 3 columns on md+) ---------- */
+@media (min-width:768px){
+  html.pcv-launch #news .grid.md\:grid-cols-3>a:first-child{grid-column:span 2}
+  html.pcv-launch #news .grid.md\:grid-cols-3>a:nth-child(-n+2)>div:first-child{height:300px}
+  html.pcv-launch #news .grid.md\:grid-cols-3>a:first-child h3{font-size:24px;line-height:1.25}
+  html.pcv-launch #news .grid.md\:grid-cols-3>a:first-child p{-webkit-line-clamp:3}
+  html.pcv-launch #news .grid.md\:grid-cols-3>a:nth-child(2) img{object-position:left center}
+}
+html.pcv-launch #news .grid.md\:grid-cols-3>a:first-child>div:first-child::after{content:'Latest';position:absolute;top:16px;right:16px;padding:5px 12px;border-radius:999px;font:600 11px/1 var(--font-display);letter-spacing:.18em;text-transform:uppercase;color:var(--on-gold);background:linear-gradient(135deg,var(--gold-300),var(--sun));box-shadow:0 6px 20px rgba(242,193,78,.25)}
